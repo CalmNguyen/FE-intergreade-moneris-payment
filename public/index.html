@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán Moneris</title>
+</head>
+
+<body>
+    <h1>Thanh toán đơn hàng</h1>
+    <button id="payButton">Thanh toán</button>
+
+    <script>
+        document.getElementById('payButton').addEventListener('click', function () {
+            fetch('/process-payment', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    amount: 100, // Giá trị đơn hàng
+                    order_id: 'ORD123456' // Mã đơn hàng
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(response)
+                    if (data.success) {
+                        alert('Thanh toán thành công!');
+                    } else {
+                        alert('Thanh toán thất bại: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Có lỗi xảy ra trong quá trình thanh toán.');
+                });
+        });
+    </script>
+</body>
+
+</html>
